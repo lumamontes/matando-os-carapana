@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#241c38" />
+  <title>Matando os Carapanã — PupunhaLab</title>
+  <meta name="description" content="Matando os Carapanã — minijogo do PupunhaLab. Pegue a raquete elétrica e faça o maior placar em 30 segundos!" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="game-shell" class="game-shell">
+    <canvas id="game-canvas" aria-label="Área de jogo Matando os Carapanã"></canvas>
+
+    <!-- HUD em jogo (canto superior fora da área central de golpes) -->
+    <header id="hud" class="hud hidden" aria-live="polite">
+      <div class="hud-left">
+        <div id="hud-score-card" class="paper-scrap score-scrap">
+          <span class="scrap-label">PONTOS</span>
+          <strong id="hud-score" class="scrap-value">0</strong>
+        </div>
+        <div id="hud-timer-card" class="paper-scrap timer-scrap">
+          <span class="scrap-label">TEMPO</span>
+          <strong id="hud-timer" class="scrap-value">30s</strong>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <button id="btn-mute" class="collage-icon-btn" type="button" aria-label="Alternar som" title="Som">
+          <span id="mute-icon">🔊</span>
+        </button>
+        <button id="btn-pause" class="paper-btn small-btn" type="button">
+          Pausar
+        </button>
+      </div>
+    </header>
+
+    <!-- Mini recorte do título visível durante o jogo -->
+    <div id="hud-title-badge" class="hud-title-badge hidden" aria-hidden="true">
+      <img id="hud-title-img" alt="" />
+    </div>
+
+    <!-- Dica discreta antes do primeiro golpe -->
+    <div id="swipe-hint" class="swipe-hint hidden">
+      <span class="hint-arrow">〰️⚡</span>
+      <span>Arraste pra dar uma raquetada</span>
+    </div>
+
+    <!-- Botão discreto para pular cutscene -->
+    <button id="btn-skip-cutscene" class="paper-btn skip-btn hidden" type="button">
+      Pular
+    </button>
+
+    <!-- Tela Inicial -->
+    <section id="screen-menu" class="overlay-screen">
+      <div class="collage-panel menu-panel">
+        <span class="tape tape-top-left" aria-hidden="true"></span>
+        <span class="tape tape-top-right" aria-hidden="true"></span>
+
+        <div class="title-cutout-wrap">
+          <img id="menu-title-img" class="title-cutout" alt="Matando os Carapanã" />
+        </div>
+
+        <p id="menu-session-stats" class="session-stats hidden"></p>
+
+        <div class="menu-actions">
+          <button id="btn-play" class="paper-btn primary-btn" type="button">
+            Jogar
+          </button>
+        </div>
+
+        <div class="menu-footer">
+          <button id="btn-menu-mute" class="collage-inline-btn" type="button">
+            Som: Ligado
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tela de Pausa -->
+    <section id="screen-pause" class="overlay-screen hidden">
+      <div class="collage-panel compact-panel">
+        <span class="tape tape-top-center" aria-hidden="true"></span>
+        <h2 class="marker-heading">Pausado</h2>
+
+        <div class="panel-actions">
+          <button id="btn-resume" class="paper-btn primary-btn" type="button">
+            Continuar
+          </button>
+          <button id="btn-pause-mute" class="paper-btn secondary-btn" type="button">
+            Som: Ligado
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tela de Fim de Rodada -->
+    <section id="screen-gameover" class="overlay-screen hidden">
+      <div class="collage-panel result-panel">
+        <span class="tape tape-top-left" aria-hidden="true"></span>
+        <span class="tape tape-top-right" aria-hidden="true"></span>
+
+        <div id="new-record-stamp" class="record-stamp hidden" aria-label="Novo recorde!">
+          NOVO RECORDE
+        </div>
+
+        <dl class="result-stats">
+          <div class="stat-row">
+            <dt>Carapanãs acertados</dt>
+            <dd id="final-hits">0</dd>
+          </div>
+          <div class="stat-row highlight-row">
+            <dt>Pontuação final</dt>
+            <dd id="final-score">0</dd>
+          </div>
+          <div class="stat-row">
+            <dt>Recorde da sessão</dt>
+            <dd id="final-best">0</dd>
+          </div>
+        </dl>
+
+        <div class="panel-actions">
+          <button id="btn-replay" class="paper-btn primary-btn" type="button">
+            Jogar de novo
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/assets.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/room.js"></script>
+  <script src="js/entities.js"></script>
+  <script src="js/waves.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
