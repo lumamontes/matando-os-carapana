@@ -1,6 +1,6 @@
 # Matando os Carapanã
 
-Minigame made during the PupunhaLab event about killing carapanãs with a raquete elétrica because you forgot the window open during nightfall!
+Minigame made during the PupunhaLab event about killing carapanãs because you forgot the window open during nightfall
 
 [Play it on itch.io](https://lumamontes.itch.io/matando-os-carapana) · [Other games from the jam](https://itch.io/jam/pupunhalab-criando-minijogos-do-meio-do-mundo/entries)
 
@@ -10,9 +10,7 @@ Minigame made during the PupunhaLab event about killing carapanãs with a raquet
 
 ## About
 
-The idea came up after a collective brainstorm and writing-on-paper session among the participants. I eventually made this one because I thought it could be done very simply in the limited time!
-
-It's heavily inspired by Fruit Ninja mechanic-wise, and some of the assets were drawn by me!
+The idea came up after a collective brainstorm and writing-on-paper session among the participants. I eventually made this one because I thought it could be done very simply in the limited time. It's heavily inspired by Fruit Ninja mechanic-wise, and some of the assets were drawn by me!
 
 ## How it was made
 
@@ -52,10 +50,3 @@ assets/           drawings and sounds
 docs/             video, gif and screenshots
 ```
 
-## Publishing on itch.io
-
-```bash
-zip -r matando-os-carapana-itch.zip index.html style.css js assets
-```
-
-Upload the zip as an HTML project, check "This file will be played in the browser" and "Mobile friendly", and add the `pupunhalab` tag.
